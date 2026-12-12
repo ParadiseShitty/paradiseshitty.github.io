@@ -213,3 +213,5 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
 .lineup { scroll-margin-top: calc(var(--kopfhoehe) + 20px); }
 @media (max-width: 640px) { .termin-knoepfe { justify-content: flex-start; margin-top: 6px; } }
 .fussnote { font-size: .85rem; opacity: .9; border-top: 1px dashed rgba(255,255,255,.5); padding-top: 10px; }
+.ticket h3 { margin-bottom: 4px; }
+.ticket-datum { margin: 0 0 16px; font-weight: 700; }
