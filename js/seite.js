@@ -7,6 +7,7 @@
     knopf.addEventListener('click', function () {
       var offen = menue.classList.toggle('offen');
       knopf.setAttribute('aria-expanded', offen);
+      knopf.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
     });
     menue.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') { menue.classList.remove('offen'); knopf.setAttribute('aria-expanded', 'false'); }
