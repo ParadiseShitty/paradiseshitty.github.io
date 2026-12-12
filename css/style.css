@@ -9,8 +9,8 @@
 @font-face { font-family: "Space Mono"; src: url("/fonts/space-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --mauve: #c27ba0;
-  --rosa: #feb7bf;
+  --mauve: #feb7bf;        /* Hauptfarbe (Rosa): Kopfzeile, Start, Über uns */
+  --rosa: #c27ba0;         /* Musik-Bereich (Lila-Rosa) */
   --hellblau: #9fc5e8;
   --weinrot: #6b104d;
   --lila: #674ea7;
@@ -130,7 +130,7 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
 @media (max-width: 640px) { .termin { grid-template-columns: 1fr; gap: 6px; } .termin .knopf { justify-self: start; margin-top: 6px; } }
 
 /* ---------- Tickets ---------- */
-.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; margin-top: 36px; }
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; margin-top: 36px; align-items: start; }
 .ticket { text-align: center; }
 .ticket h3 { margin-top: 0; }
 .ticket .knopf { margin-top: 22px; }
@@ -185,3 +185,5 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
 .fuss a { color: var(--weiss); }
 .fuss a:hover { color: var(--pink); }
 .fuss .insta-klein svg { width: 22px; height: 22px; fill: var(--weiss); display: block; }
+.frei { display: inline-block; margin-top: 22px; font-family: var(--titel); text-transform: uppercase; background: var(--weiss); color: var(--dunkel); border: 3px solid var(--dunkel); border-radius: 6px; padding: 10px 20px; }
+.ticket .flyer.klein { max-width: 300px; }
