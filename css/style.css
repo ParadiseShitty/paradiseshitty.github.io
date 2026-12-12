@@ -212,3 +212,4 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
 .termin-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .lineup { scroll-margin-top: calc(var(--kopfhoehe) + 20px); }
 @media (max-width: 640px) { .termin-knoepfe { justify-content: flex-start; margin-top: 6px; } }
+.fussnote { font-size: .85rem; opacity: .9; border-top: 1px dashed rgba(255,255,255,.5); padding-top: 10px; }
