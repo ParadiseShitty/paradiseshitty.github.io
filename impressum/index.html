@@ -9,26 +9,21 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-
-  <!-- ===== KOPFZEILE (auf allen Seiten gleich) ===== -->
   <header class="kopf">
     <div class="kopf-innen">
       <a href="/" class="flamingo"><img src="/bilder/flamingo.svg" alt="Paradise Shitty – Startseite"></a>
       <nav aria-label="Hauptmenü">
-        <ul class="menue">
-          <li><a href="/">Home</a></li>
-          <li><a href="/tickets/">Tickets</a></li>
-          <li><a href="/paradisekang/">Paradise Kang</a></li>
-          <li><a href="/veranstaltungen/">Veranstaltungen</a></li>
+        <ul class="menue" style="max-height:none;position:static;flex-direction:row;border:0">
+          <li><a href="/">← Zur Startseite</a></li>
         </ul>
       </nav>
       <a href="/" class="logo"><img src="/bilder/logo.svg" alt="PS – Paradise Shitty, est. 2023"></a>
     </div>
   </header>
 
-  <main id="inhalt">
-    <div class="rechtstext">
+  <main class="rechtstext">
+    <div class="innen">
+    <div>
     <h1>Impressum</h1>
 
     <h2>Angaben gemäß § 5 DDG</h2>
@@ -36,7 +31,7 @@
 
     <p><strong>Vertreten durch den Vorstand:</strong><br>Jürgen Fuchs, Christian Gründer, Sebastian Schwindl</p>
 
-    <p><strong>Kontakt:</strong><br>E-Mail: <a href="mailto:info@paradise-shitty.de">info@paradise-shitty.de</a></p>
+    <p><strong>Kontakt:</strong><br>E-Mail: <span data-mail="info|paradise-shitty.de">info [at] paradise-shitty [punkt] de</span></p>
 
     <p><strong>Registereintrag:</strong><br>Eintragung im Vereinsregister<br>Registergericht: Amtsgericht Nürnberg<br>Registernummer: VR 203035</p>
 
@@ -65,9 +60,9 @@
       <li><a href="https://mega.nz/file/b6oRhS6C#hXXGsxlhVAY7h0cY-1in-QJeaKWLjn0d2FB6U6ljjOg" rel="noopener">Satzung Paradise Shitty e.V. (aktuell)</a></li>
     </ul>
     </div>
+    </div>
   </main>
 
-  <!-- ===== FUSSZEILE (auf allen Seiten gleich) ===== -->
   <footer class="fuss">
     <div class="fuss-innen">
       <ul>
@@ -76,8 +71,9 @@
         <li><a href="/agb/">AGB</a></li>
       </ul>
       <a class="insta-klein" href="https://www.instagram.com/Paradise_Shitty/" rel="noopener" aria-label="Paradise Shitty auf Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
-      <div>Copyright © 2024 Paradise Shitty e.V.</div>
+      <div>© Paradise Shitty e.V.</div>
     </div>
   </footer>
+  <script src="/js/seite.js"></script>
 </body>
 </html>

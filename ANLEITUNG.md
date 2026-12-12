@@ -3,43 +3,36 @@
 Die Seite ist ein Nachbau der bisherigen HubSpot-Seite (gleiche Farben, Schriften, Flyer-Aufbau). Sie besteht nur aus HTML-Dateien, einer CSS-Datei und den Bildern. Gehostet wird sie kostenlos über **GitHub Pages**, die Domain bleibt bei Strato.
 
 ```
-index.html                Startseite
-veranstaltungen/          Terminseite (Flyer untereinander)
-tickets/                  Tickets (Links zu Eventfrog)
-paradisekang/             Kooperation Kangaroo Inn
+index.html                die ganze Startseite (OnePager): Start, Termine, Tickets, Paradise Kang, Über uns, Musik, Kontakt
 impressum/ datenschutz/ agb/
+tickets/ veranstaltungen/ paradisekang/   leiten nur noch auf die passende Stelle der Startseite weiter
 css/style.css             Farben und Gestaltung
-fonts/                    Schriften Montserrat + Source Serif (lokal, kein Google)
+js/seite.js               Menü, Einblenden, Spotify, Kontaktformular (muss nicht angefasst werden)
+fonts/                    Schriften Archivo Black + Space Mono (lokal, kein Google)
 bilder/                   Flyer, Flamingo, PS-Logo
 404.html                  Fehlerseite
-CNAME                     eigene Domain für GitHub Pages – nicht löschen!
 ```
-
-Die alten Adressen (/tickets, /veranstaltungen, /impressum …) funktionieren weiter.
 
 ---
 
 ## Pflege im Alltag (direkt im Browser, ohne Technikkenntnisse)
 
-1. Auf **github.com/ParadiseShitty/website** gehen (angemeldet als ParadiseShitty).
-2. Datei anklicken, z. B. `veranstaltungen/index.html`.
-3. Oben rechts auf den **Stift** („Edit this file“) klicken.
-4. Text ändern → oben rechts **„Commit changes…“** → nochmal **„Commit changes“**.
-5. Nach 1–2 Minuten ist die Änderung online.
+1. Auf **github.com/ParadiseShitty/paradiseshitty.github.io** gehen (angemeldet als ParadiseShitty).
+2. `index.html` anklicken → oben rechts auf den **Stift** („Edit this file“).
+3. Text ändern → oben rechts **„Commit changes…“** → nochmal **„Commit changes“**.
+4. Nach 1–2 Minuten ist die Änderung online.
 
-**Neuen Flyer hochladen:** In den Ordner `bilder` wechseln → **„Add file → Upload files“** → Bild reinziehen → „Commit changes“. Dateinamen am besten ohne Leerzeichen und Umlaute (z. B. `winterbash-2027.png`).
+Jeder Bereich in `index.html` beginnt mit einer Überschrift wie `<!-- ===== TERMINE ===== -->`. Mit Strg+F findet ihr ihn schnell.
 
-**Neuer Flyer auf der Terminseite:** In `veranstaltungen/index.html` einen Block kopieren (von `<section` bis `</section>`) und den Dateinamen ändern. Oben in der Datei steht eine Anleitung. Die Hintergrundfarbe wählt ihr per Wort: mauve, rosa, hellblau, weinrot oder lila.
+**Neuer Termin:** Im Bereich TERMINE einen Block von `<li class="termin` bis `</li>` kopieren, Datum, Name und Ort ändern. Vergangene Termine löschen.
 
-**Flyer auf der Startseite tauschen:** Neue Datei in `bilder` hochladen und in `index.html` beim obersten Block den Dateinamen ändern. Oder die neue Datei genauso nennen wie die alte (`save-the-date.png`) und beim Hochladen überschreiben.
+**Neuer Flyer:** In den Ordner `bilder` wechseln → **„Add file → Upload files“** → Bild reinziehen → „Commit changes“. Dateinamen ohne Leerzeichen und Umlaute (z. B. `open-air-2027.png`). Dann in `index.html` den Dateinamen beim passenden Flyer eintragen.
 
-**Ticket ausverkauft:** In `tickets/index.html` den Namen in `<span class="ausverkauft">…</span>` setzen und AUSVERKAUFT dahinter schreiben. Die beiden obersten Kategorien zeigen, wie das aussieht.
+**Ticketlink ändern:** Im Bereich TICKETS (und bei den Terminen) die Eventfrog-Adresse ersetzen.
 
-**Open-Air-Infos (Anreise, Parken …):** stehen in `index.html`, sind aber wie auf der alten Seite ausgeblendet. Zum Einblenden im Block „OPEN-AIR-INFOS“ das Wort `hidden` löschen.
+**Kontaktformular freischalten (einmalig):** Auf **web3forms.com** eure E-Mail-Adresse eingeben → ihr bekommt einen Zugangsschlüssel per Mail. Diesen in `index.html` im Bereich KONTAKT bei `HIER-ZUGANGSSCHLUESSEL-EINTRAGEN` einsetzen. Der Schlüssel darf öffentlich sein, eure Mailadresse steht nirgends im Quelltext. Kostenlos sind 250 Nachrichten im Monat.
 
 **Farben ändern:** ganz oben in `css/style.css`.
-
-Kopf- und Fußzeile (Menü) stehen in jeder Seite einzeln. Wenn ihr das Menü ändert, müsst ihr es in allen sieben `index.html`-Dateien ändern.
 
 **Vertippt?** GitHub speichert jede Version. Unter „Commits“ lässt sich jede Änderung ansehen und rückgängig machen.
 
@@ -49,7 +42,7 @@ Kopf- und Fußzeile (Menü) stehen in jeder Seite einzeln. Wenn ihr das Menü ä
 
 ## Technik (einmalig eingerichtet)
 
-**GitHub Pages:** Settings → Pages → Source „Deploy from a branch“, Branch `main`, Ordner `/ (root)`. Custom domain: `paradise-shitty.de`, „Enforce HTTPS“ an.
+**GitHub Pages:** Settings → Pages → Source „Deploy from a branch“, Branch `main`, Ordner `/ (root)`. Vorschau-Adresse: https://paradiseshitty.github.io. Beim Umzug: Datei `CNAME` mit dem Inhalt `paradise-shitty.de` anlegen, Custom domain `paradise-shitty.de` eintragen, „Enforce HTTPS“ an.
 
 **DNS bei Strato** (Domains → Verwaltung → paradise-shitty.de → DNS):
 
@@ -66,10 +59,11 @@ Kopf- und Fußzeile (Menü) stehen in jeder Seite einzeln. Wenn ihr das Menü ä
 ## Was sich gegenüber der alten Seite geändert hat
 
 - **Spotify-Playlists** sehen aus wie vorher, laden aber erst nach Klick auf „Playlist laden“. So braucht die Seite keinen Cookie-Banner.
-- **Kontaktformular** (lief über HubSpot) ist ersetzt durch einen Knopf mit eurer Mailadresse.
-- **Schriften** liegen auf eurem Webspace statt bei Google.
+- **OnePager:** alles auf einer Seite mit festem Menü, geschwungenen Übergängen und weichem Einblenden. Alte Adressen leiten weiter.
+- **Kontaktformular** läuft jetzt über Web3Forms statt HubSpot. Die Mailadresse steht nur noch im Impressum und ist dort gegen Spam-Roboter verschleiert.
+- **Schriften:** Archivo Black (Überschriften) und Space Mono (Text), lokal statt bei Google.
 - **Impressum:** Gesetzesverweise aktualisiert (§ 5 DDG statt TMG, § 18 MStV statt RStV), Postleitzahl korrigiert, Hinweis auf die EU-Streitschlichtungsplattform entfernt (die Plattform wurde am 20.07.2025 abgeschaltet). Mitgliedsanträge und Satzung stehen dort unter „Mitglied werden“.
-- **Datenschutz:** neu geschrieben, passend zur neuen Seite (keine Formulare, keine Cookies, Spotify erst nach Klick, Hosting bei GitHub).
+- **Datenschutz:** neu geschrieben, passend zur neuen Seite (Kontaktformular über Web3Forms, keine Cookies, Spotify erst nach Klick, Hosting bei GitHub).
 - **AGB:** inhaltlich übernommen. Der Abschnitt „Fernabsatzgesetz“ heißt jetzt „Kein Widerrufsrecht“ und nennt die aktuelle Rechtsgrundlage (§ 312g Abs. 2 Nr. 9 BGB).
 - **Bitte prüfen:** In den AGB stehen zwei Sätze, die nicht mehr zur Startseite passen: „Das OpenAir findet bei jeder Witterung im Freien statt“ (Startseite: bei schlechtem Wetter drinnen) und „Kinder bis 12 Jahre erhalten freien Eintritt“ (Startseite: unter 18 frei).
 

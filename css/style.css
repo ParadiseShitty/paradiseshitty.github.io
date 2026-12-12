@@ -1,141 +1,187 @@
 /* =========================================================
-   Paradise Shitty e.V. – Stylesheet
-   Nachbau des bisherigen HubSpot-Layouts.
+   Paradise Shitty e.V. – Stylesheet (OnePager)
    Farben stehen unten bei :root – dort ändern, dann ändert sich die ganze Seite.
    ========================================================= */
 
 /* Schriften liegen im Ordner /fonts (kein Google-Server nötig) */
-@font-face { font-family: "Montserrat"; src: url("/fonts/montserrat-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url("/fonts/montserrat-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url("/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Source Serif Pro"; src: url("/fonts/source-serif-pro-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Archivo Black"; src: url("/fonts/archivo-black-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("/fonts/space-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("/fonts/space-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --mauve: #c27ba0;        /* Kopfzeile, Startseite, Kang-Kalender */
-  --rosa: #feb7bf;         /* Musik- und Kontaktbereich */
-  --hellblau: #9fc5e8;     /* Terminseite */
-  --weinrot: #6b104d;      /* Ticketseite */
-  --lila: #674ea7;         /* Paradise Kang */
-  --gelb: #fbf1c7;         /* Fußzeile */
-  --dunkel: #231f20;       /* dunkler Text */
-  --rot: #ff3b3b;          /* Instagram-Kreis */
+  --mauve: #c27ba0;
+  --rosa: #feb7bf;
+  --hellblau: #9fc5e8;
+  --weinrot: #6b104d;
+  --lila: #674ea7;
+  --gelb: #fbf1c7;
+  --dunkel: #1d1a1b;
+  --pink: #ff4f9a;
   --weiss: #ffffff;
-  --mono: "Lucida Console", "Courier New", monospace;
-  --serif: "Source Serif Pro", Georgia, serif;
-  --sans: "Montserrat", system-ui, sans-serif;
+  --titel: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --text: "Space Mono", "Courier New", monospace;
+  --kopfhoehe: 76px;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--dunkel); background: var(--weiss); }
+html { scroll-behavior: smooth; scroll-padding-top: var(--kopfhoehe); }
+body { margin: 0; font-family: var(--text); font-size: 16px; line-height: 1.65; color: var(--dunkel); background: var(--mauve); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
+::selection { background: var(--pink); color: var(--weiss); }
 
 .skip { position: absolute; left: -9999px; }
-.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 100; }
 
-/* ---------- Kopfzeile ---------- */
-.kopf { background: var(--mauve); }
-.kopf-innen {
-  max-width: 1080px; margin: 0 auto; padding: 18px 24px;
-  display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 16px;
+h1, h2, h3 { font-family: var(--titel); font-weight: 400; text-transform: uppercase; line-height: 1.05; letter-spacing: .01em; margin: 0 0 .5em; }
+h2 { font-size: clamp(2rem, 6vw, 3.6rem); }
+h3 { font-size: clamp(1.2rem, 2.6vw, 1.6rem); }
+
+/* ---------- Kopfzeile (bleibt oben stehen) ---------- */
+.kopf {
+  position: sticky; top: 0; z-index: 50; height: var(--kopfhoehe);
+  background: var(--mauve); border-bottom: 3px solid var(--dunkel);
+  transition: box-shadow .3s;
 }
-.kopf .flamingo { width: 90px; justify-self: center; }
-.kopf .logo { width: 95px; justify-self: center; }
-.menue { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 15px; line-height: 1.35; }
-.menue a { color: var(--dunkel); }
-.menue a:hover, .menue a[aria-current="page"] { color: var(--weiss); }
-
-/* ---------- Abschnitte mit Hintergrundfarbe ---------- */
-.abschnitt { padding: 48px 24px; }
-.abschnitt.mauve { background: var(--mauve); }
-.abschnitt.rosa { background: var(--rosa); }
-.abschnitt.hellblau { background: var(--hellblau); }
-.abschnitt.weinrot { background: var(--weinrot); }
-.abschnitt.lila { background: var(--lila); }
-.abschnitt + .abschnitt { padding-top: 0; }          /* gleichfarbige Abschnitte gehen ineinander über */
-.abschnitt.trenner { border-top: 1px solid rgba(255,255,255,.35); padding-top: 48px; }
-
-.innen { max-width: 970px; margin: 0 auto; }
-.schmal { max-width: 820px; margin: 0 auto; }
-
-/* Flyer: groß und zentriert */
-.flyer { margin: 0 auto; max-width: 970px; }
-.flyer img { width: 100%; }
-
-/* Weißer, zentrierter, fetter Text (wie auf der alten Seite) */
-.text-weiss { color: var(--weiss); text-align: center; font-weight: 700; }
-.text-weiss a { color: var(--weiss); }
-.text-weiss p { margin: 0 0 1.1em; }
-
-h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
-.titel-mono { font-family: var(--mono); color: var(--weiss); text-align: center; font-weight: 400; font-size: 26px; }
-.titel-mono.unterstrichen { text-decoration: underline; text-underline-offset: 6px; }
-
-/* Instagram-Leiste */
-.insta { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
-.insta-kreis {
-  width: 64px; height: 64px; border-radius: 50%; background: var(--rot);
-  display: grid; place-items: center; flex: none;
+.kopf.gescrollt { box-shadow: 0 6px 0 rgba(29,26,27,.15); }
+.kopf-innen { max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 20px; }
+.kopf .flamingo img { height: 56px; width: auto; }
+.kopf .logo { margin-left: auto; }
+.kopf .logo img { height: 58px; width: auto; }
+.menue { display: flex; gap: 22px; list-style: none; margin: 0 auto; padding: 0; }
+.menue a {
+  font-family: var(--titel); text-transform: uppercase; font-size: .95rem; text-decoration: none;
+  padding: 4px 0; background: linear-gradient(var(--dunkel), var(--dunkel)) left bottom / 0 3px no-repeat;
+  transition: background-size .25s;
 }
-.insta-kreis svg { width: 28px; height: 28px; fill: var(--weiss); }
-.insta h2 { color: var(--weiss); font-size: 32px; text-align: center; margin: 0; max-width: 520px; }
-.insta h2 a { text-decoration: none; }
+.menue a:hover, .menue a.aktiv { background-size: 100% 3px; }
+.menue-knopf { display: none; }
+
+@media (max-width: 820px) {
+  .menue-knopf {
+    display: block; margin-left: auto; font: inherit; font-family: var(--titel); background: var(--dunkel); color: var(--weiss);
+    border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer;
+  }
+  .kopf .logo { display: none; }
+  .menue {
+    position: absolute; top: var(--kopfhoehe); left: 0; right: 0; flex-direction: column; gap: 0; margin: 0;
+    background: var(--mauve); border-bottom: 3px solid var(--dunkel);
+    max-height: 0; overflow: hidden; transition: max-height .35s ease;
+  }
+  .menue.offen { max-height: 420px; }
+  .menue a { display: block; padding: 14px 20px; font-size: 1.1rem; }
+}
+
+/* ---------- Abschnitte ---------- */
+.abschnitt { position: relative; padding: 72px 20px 96px; }
+.innen { max-width: 1080px; margin: 0 auto; }
+.mauve { background: var(--mauve); }
+.rosa { background: var(--rosa); }
+.hellblau { background: var(--hellblau); }
+.weinrot { background: var(--weinrot); color: var(--weiss); }
+.lila { background: var(--lila); color: var(--weiss); }
+.gelb { background: var(--gelb); }
+.dunkel { background: var(--dunkel); color: var(--weiss); }
+
+/* Geschwungener Übergang: sitzt unten im Abschnitt und hat die Farbe des NÄCHSTEN Abschnitts */
+.welle { position: absolute; left: 0; right: 0; bottom: -1px; height: 70px; line-height: 0; pointer-events: none; }
+.welle svg { width: 100%; height: 100%; display: block; }
+
+/* Einblenden beim Scrollen (nur wenn JavaScript läuft) */
+.js .einblenden { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.js .einblenden.sichtbar { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .einblenden { opacity: 1; transform: none; transition: none; }
+}
+
+/* Flyer: bewusst nicht zu groß */
+.flyer { max-width: 460px; margin: 0 auto; border: 3px solid var(--dunkel); border-radius: 6px; box-shadow: 8px 8px 0 var(--dunkel); background: var(--weiss); }
+.flyer.klein { max-width: 340px; }
+.flyer img { width: 100%; border-radius: 3px; }
+a.flyer { display: block; transition: transform .2s, box-shadow .2s; }
+a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11px 11px 0 var(--dunkel); }
 
 /* Knopf */
 .knopf {
-  display: inline-block; background: var(--weiss); color: var(--dunkel); font-weight: 800;
-  text-decoration: none; padding: 12px 26px; border-radius: 4px; letter-spacing: .04em;
+  display: inline-block; font-family: var(--titel); text-transform: uppercase; text-decoration: none;
+  background: var(--pink); color: var(--dunkel); border: 3px solid var(--dunkel); border-radius: 6px;
+  padding: 10px 20px; box-shadow: 4px 4px 0 var(--dunkel); transition: transform .12s, box-shadow .12s; cursor: pointer;
 }
-.knopf:hover { background: var(--dunkel); color: var(--weiss); }
+.knopf:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--dunkel); }
+.knopf.hell { background: var(--weiss); }
 
-/* Spotify (Zwei-Klick-Lösung) */
-.musik { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+/* ---------- Start ---------- */
+.start-raster { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.start h1 { font-size: clamp(2.6rem, 7vw, 5rem); color: var(--weiss); text-shadow: 4px 4px 0 var(--dunkel); }
+.start .unterzeile { font-weight: 700; font-size: 1.1rem; max-width: 34ch; }
+.start .knoepfe { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+@media (max-width: 820px) { .start-raster { grid-template-columns: 1fr; } .start .flyer { max-width: 380px; } }
+
+/* ---------- Termine ---------- */
+.termine { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; }
+.termin {
+  display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 20px; align-items: center;
+  background: var(--weiss); border: 3px solid var(--dunkel); border-radius: 6px; padding: 16px 20px; box-shadow: 6px 6px 0 var(--dunkel);
+}
+.termin .datum { font-family: var(--titel); font-size: 1.4rem; }
+.termin h3 { margin: 0; }
+.termin .ort { margin: 0; font-weight: 700; }
+@media (max-width: 640px) { .termin { grid-template-columns: 1fr; gap: 6px; } .termin .knopf { justify-self: start; margin-top: 6px; } }
+
+/* ---------- Tickets ---------- */
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; margin-top: 36px; }
+.ticket { text-align: center; }
+.ticket h3 { margin-top: 0; }
+.ticket .knopf { margin-top: 22px; }
+
+/* ---------- Paradise Kang ---------- */
+.kang-raster { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+.kang-raster ul { padding-left: 1.2em; }
+.kang-bilder { display: grid; gap: 28px; }
+.hervor { background: var(--weiss); color: var(--dunkel); padding: 2px 8px; }
+@media (max-width: 820px) { .kang-raster { grid-template-columns: 1fr; } }
+
+/* ---------- Über uns ---------- */
+.ueber .text { max-width: 760px; margin: 0 auto; font-size: 1.02rem; }
+.haltung { background: var(--dunkel); color: var(--weiss); padding: 24px 28px; border-radius: 6px; margin-top: 32px; box-shadow: 8px 8px 0 var(--pink); }
+.insta-leiste { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 40px; text-align: center; }
+.insta-leiste a { text-decoration: none; font-family: var(--titel); text-transform: uppercase; font-size: clamp(1.1rem, 2.6vw, 1.6rem); }
+.insta-kreis { width: 56px; height: 56px; border-radius: 50%; background: var(--dunkel); display: grid; place-items: center; flex: none; }
+.insta-kreis svg { width: 26px; height: 26px; fill: var(--weiss); }
+
+/* ---------- Musik ---------- */
+.musik { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 28px; }
 .spotify {
-  min-height: 152px; border-radius: 12px; background: rgba(255,255,255,.55);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  padding: 16px; text-align: center; font-size: 14px;
+  min-height: 152px; border-radius: 12px; background: var(--weiss); border: 3px solid var(--dunkel);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; font-size: .9rem;
 }
-.spotify iframe { width: 100%; height: 152px; border: 0; border-radius: 12px; }
-.spotify button {
-  font: inherit; font-weight: 800; cursor: pointer; border: 0; border-radius: 4px;
-  background: var(--dunkel); color: var(--weiss); padding: 10px 18px;
+.spotify iframe { width: 100%; height: 152px; border: 0; border-radius: 10px; }
+.spotify button { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 4px; background: var(--dunkel); color: var(--weiss); padding: 10px 18px; }
+
+/* ---------- Kontakt ---------- */
+.formular { max-width: 640px; margin: 28px auto 0; display: grid; gap: 16px; }
+.formular label { font-weight: 700; display: grid; gap: 6px; }
+.formular input, .formular textarea {
+  font: inherit; padding: 12px 14px; border: 3px solid var(--dunkel); border-radius: 6px; background: var(--weiss); color: var(--dunkel);
 }
+.formular input:focus, .formular textarea:focus { outline: 3px solid var(--pink); outline-offset: 2px; }
+.formular textarea { min-height: 160px; resize: vertical; }
+.formular .hinweis { font-size: .85rem; font-weight: 400; }
+.formular .honig { position: absolute; left: -9999px; }
+.formular .status { min-height: 1.6em; font-weight: 700; }
+.zentriert { text-align: center; }
 
-/* Kontakt */
-.kontakt { text-align: center; }
-.kontakt h2 { margin-top: 0; }
-
-/* Ticketseite: Text links, Flyer rechts */
-.zwei-spalten { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
-@media (max-width: 720px) { .zwei-spalten { grid-template-columns: 1fr; } }
-.ticket-text { color: var(--weiss); text-align: center; }
-.ticket-text h1 { font-size: 36px; margin: 8px 0 16px; }
-.ticket-text .mono { font-family: var(--mono); }
-.ticket-text .gross { font-family: var(--mono); font-size: 24px; margin: 32px 0 8px; }
-.ticket-text ul { list-style: none; padding: 0; font-family: var(--mono); line-height: 1.9; }
-.ticket-text a { color: var(--weiss); }
-.ausverkauft { text-decoration: line-through; opacity: .75; }
-.ticket-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--weiss); display: grid; place-items: center; margin: 0 auto; font-size: 30px; }
-
-/* Weiße Seiten (Impressum, Datenschutz, AGB) */
-.rechtstext { max-width: 820px; margin: 0 auto; padding: 48px 24px; }
-.rechtstext h1 { font-size: 36px; }
-.rechtstext h2 { font-size: 22px; margin-top: 2em; }
+/* ---------- Unterseiten (Impressum, Datenschutz, AGB) ---------- */
+.rechtstext { background: var(--weiss); padding: 56px 20px 72px; }
+.rechtstext .innen { max-width: 820px; }
+.rechtstext h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.rechtstext h2 { font-size: 1.3rem; margin-top: 2em; }
 
 /* ---------- Fußzeile ---------- */
-.fuss { background: var(--gelb); }
-.fuss-innen {
-  max-width: 1080px; margin: 0 auto; padding: 40px 24px;
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-}
-.fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; flex-wrap: wrap; }
-.fuss a { color: var(--dunkel); }
-.fuss .insta-klein svg { width: 22px; height: 22px; fill: var(--dunkel); display: block; }
-
-@media (max-width: 600px) {
-  .kopf-innen { grid-template-columns: auto 1fr auto; }
-  .kopf .flamingo { width: 60px; }
-  .kopf .logo { width: 64px; }
-  .insta h2 { font-size: 24px; }
-  .abschnitt { padding: 32px 16px; }
-}
+.fuss { background: var(--dunkel); color: var(--weiss); }
+.fuss-innen { max-width: 1120px; margin: 0 auto; padding: 32px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: .9rem; }
+.fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; }
+.fuss a { color: var(--weiss); }
+.fuss a:hover { color: var(--pink); }
+.fuss .insta-klein svg { width: 22px; height: 22px; fill: var(--weiss); display: block; }
