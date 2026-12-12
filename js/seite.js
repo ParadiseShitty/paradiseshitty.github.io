@@ -45,6 +45,25 @@
     teile.forEach(function (t) { t.classList.add('sichtbar'); });
   }
 
+
+  // Line-up: am Computer aufgeklappt, auf dem Handy eingeklappt
+  if (window.matchMedia('(min-width: 821px)').matches) {
+    document.querySelectorAll('details.lineup').forEach(function (d) { d.open = true; });
+  }
+
+  // Bandcamp-Player erst nach Klick laden (Datenschutz)
+  document.querySelectorAll('.reinhoeren').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var band = b.closest('.band');
+      if (band.querySelector('iframe')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://bandcamp.com/EmbeddedPlayer/album=' + band.dataset.album + '/size=large/bgcol=ffffff/linkcol=ff4f9a/tracklist=false/artwork=small/transparent=true/';
+      f.title = 'Bandcamp-Player'; f.loading = 'lazy'; f.setAttribute('seamless', '');
+      band.appendChild(f);
+      b.remove();
+    });
+  });
+
   // Spotify erst nach Klick laden
   document.querySelectorAll('.spotify button').forEach(function (b) {
     b.addEventListener('click', function () {

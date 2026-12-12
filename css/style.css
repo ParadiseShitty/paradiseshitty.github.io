@@ -193,3 +193,19 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
 .ticket .flyer.klein { max-width: 300px; }
 .mitglied { margin-top: 40px; text-align: center; }
 .mitglied .knoepfe { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+
+/* ---------- Line-up ---------- */
+.lineup { margin-top: 22px; text-align: left; background: rgba(255,255,255,.08); border: 2px solid var(--weiss); border-radius: 6px; }
+.lineup summary { cursor: pointer; font-family: var(--titel); text-transform: uppercase; padding: 10px 14px; list-style: none; }
+.lineup summary::-webkit-details-marker { display: none; }
+.lineup summary::after { content: " +"; }
+.lineup[open] summary::after { content: " –"; }
+.lineup ul { list-style: none; margin: 0; padding: 0 14px 12px; display: grid; gap: 10px; }
+.band { border-top: 1px dashed rgba(255,255,255,.5); padding-top: 10px; }
+.band strong { display: block; font-family: var(--titel); text-transform: uppercase; }
+.band span { font-size: .85rem; }
+.band-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.mini { font: inherit; font-size: .8rem; font-weight: 700; text-decoration: none; cursor: pointer; background: var(--weiss); color: var(--dunkel); border: 2px solid var(--dunkel); border-radius: 4px; padding: 4px 10px; }
+.mini:hover { background: var(--pink); }
+.band iframe { width: 100%; height: 120px; border: 0; margin-top: 8px; border-radius: 4px; background: #fff; }
+.band .hinweis-klein { display: block; font-size: .75rem; margin-top: 4px; opacity: .85; }
