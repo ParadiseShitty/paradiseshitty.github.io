@@ -51,6 +51,14 @@
     document.querySelectorAll('details.lineup').forEach(function (d) { d.open = true; });
   }
 
+  // Klick auf einen Line-up-Link: Line-up aufklappen
+  function lineupOeffnen() {
+    var ziel = location.hash && document.getElementById(location.hash.slice(1));
+    if (ziel && ziel.tagName === 'DETAILS') ziel.open = true;
+  }
+  window.addEventListener('hashchange', lineupOeffnen);
+  lineupOeffnen();
+
   // Bandcamp-Player erst nach Klick laden (Datenschutz)
   document.querySelectorAll('.reinhoeren').forEach(function (b) {
     b.addEventListener('click', function () {

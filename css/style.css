@@ -209,3 +209,6 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
 .mini:hover { background: var(--pink); }
 .band iframe { width: 100%; height: 120px; border: 0; margin-top: 8px; border-radius: 4px; background: #fff; }
 .band .hinweis-klein { display: block; font-size: .75rem; margin-top: 4px; opacity: .85; }
+.termin-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.lineup { scroll-margin-top: calc(var(--kopfhoehe) + 20px); }
+@media (max-width: 640px) { .termin-knoepfe { justify-content: flex-start; margin-top: 6px; } }
