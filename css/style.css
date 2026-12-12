@@ -191,3 +191,5 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
 .fuss .insta-klein svg { width: 22px; height: 22px; fill: var(--weiss); display: block; }
 .frei { display: inline-block; margin-top: 22px; font-family: var(--titel); text-transform: uppercase; background: var(--weiss); color: var(--dunkel); border: 3px solid var(--dunkel); border-radius: 6px; padding: 10px 20px; }
 .ticket .flyer.klein { max-width: 300px; }
+.mitglied { margin-top: 40px; text-align: center; }
+.mitglied .knoepfe { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }

@@ -10,6 +10,7 @@ css/style.css             Farben und Gestaltung
 js/seite.js               Menü, Einblenden, Spotify, Kontaktformular (muss nicht angefasst werden)
 fonts/                    Schriften Archivo Black + Space Mono (lokal, kein Google)
 bilder/                   Flyer, Flamingo, PS-Logo
+downloads/                Satzung und Mitgliedsanträge als PDF
 404.html                  Fehlerseite
 ```
 
@@ -27,6 +28,8 @@ Jeder Bereich in `index.html` beginnt mit einer Überschrift wie `<!-- ===== TER
 **Neuer Termin:** Im Bereich TERMINE einen Block von `<li class="termin` bis `</li>` kopieren, Datum, Name und Ort ändern. Vergangene Termine löschen.
 
 **Neuer Flyer:** In den Ordner `bilder` wechseln → **„Add file → Upload files“** → Bild reinziehen → „Commit changes“. Dateinamen ohne Leerzeichen und Umlaute (z. B. `open-air-2027.png`). Dann in `index.html` den Dateinamen beim passenden Flyer eintragen.
+
+**Satzung oder Antrag austauschen:** Neue PDF im Ordner `downloads` hochladen und genauso nennen wie die alte (z. B. `satzung-paradise-shitty.pdf`), dann wird sie einfach ersetzt.
 
 **Ticketlink ändern:** Im Bereich TICKETS (und bei den Terminen) die Eventfrog-Adresse ersetzen.
 
