@@ -68,6 +68,6 @@ Jeder Bereich in `index.html` beginnt mit einer Überschrift wie `<!-- ===== TER
 - **Impressum:** Gesetzesverweise aktualisiert (§ 5 DDG statt TMG, § 18 MStV statt RStV), Postleitzahl korrigiert, Hinweis auf die EU-Streitschlichtungsplattform entfernt (die Plattform wurde am 20.07.2025 abgeschaltet). Mitgliedsanträge und Satzung stehen dort unter „Mitglied werden“.
 - **Datenschutz:** neu geschrieben, passend zur neuen Seite (Kontaktformular über Web3Forms, keine Cookies, Spotify erst nach Klick, Hosting bei GitHub).
 - **AGB:** inhaltlich übernommen. Der Abschnitt „Fernabsatzgesetz“ heißt jetzt „Kein Widerrufsrecht“ und nennt die aktuelle Rechtsgrundlage (§ 312g Abs. 2 Nr. 9 BGB).
-- **Bitte prüfen:** In den AGB stehen zwei Sätze, die nicht mehr zur Startseite passen: „Das OpenAir findet bei jeder Witterung im Freien statt“ (Startseite: bei schlechtem Wetter drinnen) und „Kinder bis 12 Jahre erhalten freien Eintritt“ (Startseite: unter 18 frei).
+- **AGB angepasst:** Bei schlechtem Wetter kann das OpenAir nach drinnen verlegt werden; unter 18 Jahren freier Eintritt (wie auf der Startseite).
 
 Rechtstexte bitte vor dem Livegang noch einmal gegenlesen. Das hier ist keine Rechtsberatung.
