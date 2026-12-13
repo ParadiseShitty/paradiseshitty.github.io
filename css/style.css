@@ -215,3 +215,7 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
 .fussnote { font-size: .85rem; opacity: .9; border-top: 1px dashed rgba(255,255,255,.5); padding-top: 10px; }
 .ticket h3 { margin-bottom: 4px; }
 .ticket-datum { margin: 0 0 16px; font-weight: 700; }
+@media (max-width: 640px) {
+  .start .knoepfe { flex-direction: column; align-items: stretch; max-width: 320px; }
+  .start .knoepfe .knopf { text-align: center; }
+}
