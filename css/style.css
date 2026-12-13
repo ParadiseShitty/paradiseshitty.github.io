@@ -219,3 +219,13 @@ a.flyer:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11p
   .start .knoepfe { flex-direction: column; align-items: stretch; max-width: 320px; }
   .start .knoepfe .knopf { text-align: center; }
 }
+
+/* Ticket-Karten: Überschrift, Datum, Flyer und Knopf stehen auf gleicher Höhe */
+.ticket .flyer img { aspect-ratio: 1 / 1.414; object-fit: cover; }
+.ticket .flyer.klein { width: 100%; max-width: 300px; }
+@media (min-width: 900px) {
+  .zwei { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto auto auto; row-gap: 0; }
+  .ticket { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-items: start; }
+  .ticket h3 { align-self: end; }
+  .ticket > .knopf, .ticket > .frei { justify-self: center; }
+}
